@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitCare - Premium fitness equipment store. Shop dumbbells, treadmills, yoga mats and more. Find nearby gyms.">
+  <title>FitCare — Premium Fitness Equipment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a href="#" class="logo">Fit<span>Care</span></a>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#categories">Categories</a>
+    <a href="#gyms">Nearby Gyms</a>
+    <a href="#orders">Orders</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button onclick="openCart()" title="Cart">🛒 <span class="cart-count" style="display:none;">0</span></button>
+    <button class="btn-login" id="loginBtnNav" onclick="openModal('loginModal')">Login</button>
+    <div class="user-bar" id="userBar" style="display:none;">
+      <div class="avatar">U</div>
+      <span class="username">User</span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div>
+    <h1>Elevate Your <span class="highlight">Fitness Journey</span></h1>
+    <p>Premium equipment for every workout. From free weights to cardio machines — gear up and crush your goals with FitCare.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="btn-outline" onclick="document.getElementById('gyms').scrollIntoView({behavior:'smooth'})">Find a Gym</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section" id="categories">
+  <h2 class="section-title">Shop by Category</h2>
+  <p class="section-sub">Find the perfect equipment for your training style</p>
+  <div class="cat-grid">
+    <div class="cat-card active" data-cat="all" onclick="setFilter('all')"><div class="icon">🔥</div><h4>All Products</h4></div>
+    <div class="cat-card" data-cat="weights" onclick="setFilter('weights')"><div class="icon">🏋️</div><h4>Weights</h4></div>
+    <div class="cat-card" data-cat="cardio" onclick="setFilter('cardio')"><div class="icon">🏃</div><h4>Cardio</h4></div>
+    <div class="cat-card" data-cat="machines" onclick="setFilter('machines')"><div class="icon">🏗️</div><h4>Machines</h4></div>
+    <div class="cat-card" data-cat="accessories" onclick="setFilter('accessories')"><div class="icon">🎒</div><h4>Accessories</h4></div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section" id="products">
+  <h2 class="section-title">Our Equipment</h2>
+  <p class="section-sub">Top-rated gear trusted by thousands of athletes</p>
+  <div class="tab-row">
+    <button class="tab-btn active" data-cat="all" onclick="setFilter('all')">All</button>
+    <button class="tab-btn" data-cat="weights" onclick="setFilter('weights')">Weights</button>
+    <button class="tab-btn" data-cat="cardio" onclick="setFilter('cardio')">Cardio</button>
+    <button class="tab-btn" data-cat="machines" onclick="setFilter('machines')">Machines</button>
+    <button class="tab-btn" data-cat="accessories" onclick="setFilter('accessories')">Accessories</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ===== NEARBY GYMS ===== -->
+<section class="section gym-finder" id="gyms">
+  <h2 class="section-title">Nearby Gyms</h2>
+  <p class="section-sub">Find the best gyms in your area</p>
+  <div class="gym-search-bar">
+    <input type="text" id="gymSearch" placeholder="Search by name, location or amenity...">
+    <button class="btn-primary" style="padding:14px 28px;">🔍 Search</button>
+  </div>
+  <div class="gym-grid" id="gymGrid"></div>
+</section>
+
+<!-- ===== ORDER TRACKING ===== -->
+<section class="section" id="orders">
+  <h2 class="section-title">Order Tracking</h2>
+  <p class="section-sub">Track your orders in real-time</p>
+  <div id="ordersContainer"></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer" id="contact">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Fit<span style="color:var(--accent)">Care</span></h4>
+      <p>Premium fitness equipment for every athlete. Quality gear, competitive prices.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#products">Products</a>
+      <a href="#categories">Categories</a>
+      <a href="#gyms">Nearby Gyms</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQ</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📧 support@fitcare.com</p>
+      <p>📞 +1 (555) 123-4567</p>
+      <p>📍 123 Fitness Blvd, NY</p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 FitCare. All rights reserved.</div>
+</footer>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>🛒 Your Cart</h2>
+    <button class="modal-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total"><span>Total</span><span class="amount" id="cartTotal">$0.00</span></div>
+    <button class="btn-submit" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>Welcome Back</h2>
+    <p class="modal-sub">Login to your FitCare account</p>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="your@email.com" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••" required></div>
+      <button type="submit" class="btn-submit">Login</button>
+    </form>
+    <div class="form-footer">Don't have an account? <a onclick="closeModal('loginModal');openModal('signupModal')">Sign Up</a></div>
+  </div>
+</div>
+
+<!-- ===== SIGNUP MODAL ===== -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+    <h2>Create Account</h2>
+    <p class="modal-sub">Join FitCare today</p>
+    <form onsubmit="handleSignup(event)">
+      <div class="form-group"><label>Full Name</label><input type="text" id="signupName" placeholder="John Doe" required></div>
+      <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="your@email.com" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signupPass" placeholder="••••••••" required></div>
+      <button type="submit" class="btn-submit">Create Account</button>
+    </form>
+    <div class="form-footer">Already have an account? <a onclick="closeModal('signupModal');openModal('loginModal')">Login</a></div>
+  </div>
+</div>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="modal-overlay checkout-modal" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+    <h2>Checkout</h2>
+    <p class="modal-sub">Complete your purchase</p>
+    <div class="order-summary" id="orderSummary"></div>
+    <form onsubmit="handleCheckout(event)">
+      <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe" required></div>
+      <div class="form-group"><label>Address</label><input type="text" placeholder="123 Street, City" required></div>
+      <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" required></div>
+      <button type="submit" class="btn-submit">Place Order 🎉</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL ===== -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal product-detail-modal">
+    <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+    <div class="pd-content">
+      <div class="pd-image"><img id="pdImg" src="" alt=""></div>
+      <div class="pd-info">
+        <div class="pd-category" id="pdCat"></div>
+        <h2 id="pdName"></h2>
+        <div class="pd-rating" id="pdRating"></div>
+        <div class="pd-price" id="pdPrice"></div>
+        <p class="pd-desc" id="pdDesc"></p>
+        <button class="btn-primary" id="pdCartBtn" style="width:100%;padding:14px">🛒 Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"><span class="toast-icon">✅</span><span class="toast-msg"></span></div>
+
+<script src="app.js"></script>
+</body>
+</html>
